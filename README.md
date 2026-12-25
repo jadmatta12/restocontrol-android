@@ -5,10 +5,10 @@ This is a **real Android Studio source project**, not a compiled APK.
 ## Build on Windows
 
 1. Install **Android Studio** and its **Android SDK Platform 35** and Build-Tools.
-2. Install **JDK 17** or use the JDK supplied with Android Studio.
+2. Install **JDK 17 or newer** (tested with JDK 25) or use the JDK supplied with Android Studio.
 3. Open this `android-project` folder in Android Studio.
 4. In Android Studio, choose **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-5. Alternatively open PowerShell in this folder and run `./build-apk-windows.ps1`. The script obtains Gradle 8.9 on first use and requires internet access.
+5. Alternatively open PowerShell in this folder and run `./build-apk-windows.ps1`. The script obtains Gradle 9.7.1 on first use and requires internet access.
 6. The debug APK will be at `app/build/outputs/apk/debug/app-debug.apk`. Copy it to your Samsung and open it to install. The APK will appear under Apps as RestoControl.
 
 ## Offline operation

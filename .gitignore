@@ -1,0 +1,7 @@
+# Build output
+.gradle/
+.gradle-dist/
+build/
+
+# Machine-specific
+local.properties

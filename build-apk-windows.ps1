@@ -1,7 +1,7 @@
 # Run from PowerShell with Android Studio SDK installed. Requires internet for first build.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-$gradleVersion = '8.9'
+$gradleVersion = '9.7.1'
 $installDir = Join-Path $PSScriptRoot '.gradle-dist'
 $gradleCmd = Join-Path $installDir "gradle-$gradleVersion\bin\gradle.bat"
 if (!(Test-Path $gradleCmd)) {
