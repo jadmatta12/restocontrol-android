@@ -3,6 +3,7 @@ package com.restocontrol.app;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -10,6 +11,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
+import android.widget.FrameLayout;
 import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -29,8 +31,11 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(0xff090b0c);
-        getWindow().setNavigationBarColor(0xff090b0c);
+        getWindow().setStatusBarColor(0xffffffff);
+        getWindow().setNavigationBarColor(0xffffffff);
+        // Dark status and navigation icons, readable on the light design.
+        getWindow().getDecorView().setSystemUiVisibility(
+            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
 
         filePicker = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -49,7 +54,7 @@ public class MainActivity extends ComponentActivity {
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
             .build();
         webView = new WebView(this);
-        webView.setBackgroundColor(0xff090b0c);
+        webView.setBackgroundColor(0xfff4f6f5);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -90,7 +95,12 @@ public class MainActivity extends ComponentActivity {
                 }
             }
         });
-        setContentView(webView);
+        // Android 15 draws apps behind the system bars; keep the page between them.
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(0xffffffff);
+        frame.setFitsSystemWindows(true);
+        frame.addView(webView);
+        setContentView(frame);
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
     }
 
