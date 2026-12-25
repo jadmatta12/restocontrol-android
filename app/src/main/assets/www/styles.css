@@ -139,6 +139,21 @@ tbody tr:last-child td{border-bottom:0}
 .chartlabel{width:100%;padding-top:7px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);white-space:nowrap}
 .chartcol.selected .chartlabel,.chartcol.selected .chartval{color:var(--accent-dark);font-weight:700}
 
+/* Sales and profit contour chart */
+.contour{position:relative;height:300px}
+.contour canvas{display:block;width:100%;height:100%;border-radius:8px;cursor:crosshair;touch-action:pan-y}
+.contour-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.contour-legend span{display:flex;align-items:center;gap:7px}
+.contour-legend i{width:16px;height:3px;border-radius:2px}
+.contour-legend .sales{background:#167044}
+.contour-legend .profit{background:#d98a1f}
+.contour-legend .costs{height:12px;background:linear-gradient(#a2c6b4,#f5e6d9)}
+.contour-tip{position:absolute;top:8px;min-width:160px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow-lg);font-size:13px;pointer-events:none}
+.contour-tip div{display:flex;justify-content:space-between;gap:16px;margin-top:3px}
+.contour-tip span{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.contour-tip i{width:10px;height:3px;border-radius:2px}
+.contour-tip strong{font-variant-numeric:tabular-nums}
+
 /* Daily sales summary */
 .day-line{padding:14px 0;border-bottom:1px solid var(--border)}
 .day-line:last-child{border-bottom:0}
